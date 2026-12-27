@@ -1,5 +1,7 @@
 # purrr (development version)
 
+* `list_simplify()` now enforces an explicit `ptype` for elements of incompatible sizes even when `strict = FALSE`.
+
 # purrr 1.3.0
 
 ## Lifecycle changes

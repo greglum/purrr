@@ -19,6 +19,10 @@ test_that("empty lists simplify to NULL", {
 test_that("ptype is enforced", {
   expect_equal(list_simplify(list(1, 2), ptype = double()), c(1, 2))
   expect_snapshot(list_simplify(list(1, 2), ptype = character()), error = TRUE)
+  expect_error(
+    list_simplify(list(1, 2:3), strict = FALSE, ptype = integer()),
+    class = "vctrs_error_assert_size"
+  )
   # even if `strict = FALSE`
   expect_snapshot(
     list_simplify(list(1, 2), ptype = character(), strict = FALSE),

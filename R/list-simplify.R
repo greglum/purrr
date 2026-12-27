@@ -72,7 +72,7 @@ simplify_impl <- function(
   obj_check_list(x, arg = error_arg, call = error_call)
 
   # Handle the cases where we definitely can't simplify
-  if (strict) {
+  if (strict || !is.null(ptype)) {
     list_check_all_vectors(x, arg = error_arg, call = error_call)
     list_check_all_size(x, 1, arg = error_arg, call = error_call)
   } else {
