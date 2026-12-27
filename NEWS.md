@@ -1,6 +1,6 @@
 # purrr (development version)
 
-* `list_simplify()` now enforces an explicit `ptype` for elements of incompatible sizes even when `strict = FALSE`.
+* `accumulate()`, `accumulate2()`, `list_simplify()` and `list_transpose()` now error when an explicit prototype is supplied and element sizes prevent simplification.
 
 # purrr 1.3.0
 
