@@ -87,9 +87,10 @@ as_predicate <- function(
     return(crate_fn(
       function(...) {
         out <- f(...)
-        if (!rlang::is_bool(out)) {
-          cli::cli_abort(
-            "The predicate must return a single `TRUE` or `FALSE`."
+        if (!is.logical(out) || length(out) != 1L || is.na(out)) {
+          stop(
+            "The predicate must return a single TRUE or FALSE.",
+            call. = FALSE
           )
         }
         out
