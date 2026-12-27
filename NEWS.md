@@ -1,5 +1,7 @@
 # purrr (development version)
 
+* Parallel predicates now require a single `TRUE` or `FALSE`, just like sequential predicates.
+
 # purrr 1.3.0
 
 ## Lifecycle changes

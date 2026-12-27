@@ -84,9 +84,18 @@ as_predicate <- function(
   }
 
   if (running_in_parallel(.fn)) {
-    # Can't wrap the crate without stripping its class, so return it
-    # untouched; the parallel map checks the output type instead
-    return(.fn)
+    return(crate_fn(
+      function(...) {
+        out <- f(...)
+        if (!rlang::is_bool(out)) {
+          cli::cli_abort(
+            "The predicate must return a single `TRUE` or `FALSE`."
+          )
+        }
+        out
+      },
+      f = .fn
+    ))
   }
 
   function(...) {

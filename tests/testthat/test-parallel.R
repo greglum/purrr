@@ -453,6 +453,11 @@ test_that("keep/discard support parallel predicates (#1252)", {
   expect_identical(discard(1:4, is_even), c(1L, 3L))
 })
 
+test_that("parallel predicates must return TRUE or FALSE", {
+  expect_error(keep(1, in_parallel(\(x) NA)), class = "purrr_error_indexed")
+  expect_error(keep(1, in_parallel(\(x) 1)), class = "purrr_error_indexed")
+})
+
 test_that("compact() supports parallel predicates", {
   expect_identical(
     compact(
