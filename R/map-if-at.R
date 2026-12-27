@@ -50,7 +50,7 @@ map_if <- function(.x, .p, .f, ..., .else = NULL, .progress = FALSE) {
   out[where] <- map(.x[where], .f, ..., .progress = .progress)
 
   if (is_null(.else)) {
-    out[!where] <- map(.x[!where], identity)
+    out[!where] <- unselected_elements(.x[!where])
   } else {
     out[!where] <- map(.x[!where], .else, ..., .progress = .progress)
   }
@@ -67,7 +67,16 @@ map_at <- function(.x, .at, .f, ..., .progress = FALSE) {
 
   out <- vector("list", length(.x))
   out[where] <- map(.x[where], .f, ..., .progress = .progress)
-  out[!where] <- map(.x[!where], identity)
+  out[!where] <- unselected_elements(.x[!where])
 
   set_names(out, names(.x))
+}
+
+unselected_elements <- function(x) {
+  if (is.object(x)) {
+    # Extract with `[[` so that list assignment doesn't strip the class.
+    map(x, identity)
+  } else {
+    x
+  }
 }
