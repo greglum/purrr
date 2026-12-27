@@ -50,7 +50,7 @@ map_if <- function(.x, .p, .f, ..., .else = NULL, .progress = FALSE) {
   out[where] <- map(.x[where], .f, ..., .progress = .progress)
 
   if (is_null(.else)) {
-    out[!where] <- .x[!where]
+    out[!where] <- map(.x[!where], identity)
   } else {
     out[!where] <- map(.x[!where], .else, ..., .progress = .progress)
   }
@@ -67,7 +67,7 @@ map_at <- function(.x, .at, .f, ..., .progress = FALSE) {
 
   out <- vector("list", length(.x))
   out[where] <- map(.x[where], .f, ..., .progress = .progress)
-  out[!where] <- .x[!where]
+  out[!where] <- map(.x[!where], identity)
 
   set_names(out, names(.x))
 }

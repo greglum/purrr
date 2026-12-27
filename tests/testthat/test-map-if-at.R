@@ -8,6 +8,13 @@ test_that("map_if() and map_at() always return a list", {
   expect_identical(map_at(df, 1, \(.x) "out"), list(x = "out", y = "a"))
 })
 
+test_that("unselected elements keep their class", {
+  x <- as.Date(c("2024-01-01", "2024-01-02"))
+  expected <- list("2024-01-01", x[[2]])
+  expect_identical(map_at(x, 1, as.character), expected)
+  expect_identical(map_if(x, c(TRUE, FALSE), as.character), expected)
+})
+
 test_that("negative .at omits locations", {
   x <- c(1, 2, 3)
   out <- map_at(x, -1, \(.x) .x * 2)

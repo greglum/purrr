@@ -1,5 +1,7 @@
 # purrr (development version)
 
+* `map_at()` and `map_if()` preserve the class of unselected elements, such as dates.
+
 # purrr 1.3.0
 
 ## Lifecycle changes
